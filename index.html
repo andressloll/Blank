@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DriveLot — Buy & Sell Cars</title>
+  <meta name="description" content="Browse quality used cars or list your own for sale." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo"><span class="logo-mark">◆</span> DriveLot</a>
+      <nav class="nav">
+        <a href="#inventory">Inventory</a>
+        <a href="#sell">Sell your car</a>
+        <a href="#contact">Contact</a>
+        <button class="btn btn-ghost" id="savedBtn" type="button">♥ Saved <span id="savedCount" class="pill">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <h1>Find your next car.<br />Sell your current one.</h1>
+        <p class="lead">Every listing is inspected, priced fairly and ready to drive. Listing your own car takes about two minutes.</p>
+        <div class="hero-actions">
+          <a href="#inventory" class="btn btn-primary">Browse cars</a>
+          <a href="#sell" class="btn btn-outline">List a car</a>
+        </div>
+      </div>
+      <ul class="stats">
+        <li><strong id="statCount">0</strong><span>cars available</span></li>
+        <li><strong>150-pt</strong><span>inspection</span></li>
+        <li><strong>7-day</strong><span>return policy</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <main>
+    <section id="inventory" class="container section">
+      <div class="section-head">
+        <h2>Inventory</h2>
+        <p id="resultCount" class="muted"></p>
+      </div>
+
+      <form class="filters" id="filters" onsubmit="return false">
+        <input type="search" id="fSearch" placeholder="Search make, model, keyword…" aria-label="Search" />
+        <select id="fMake" aria-label="Make"><option value="">All makes</option></select>
+        <select id="fBody" aria-label="Body type">
+          <option value="">All body types</option>
+          <option>Sedan</option><option>SUV</option><option>Truck</option>
+          <option>Coupe</option><option>Hatchback</option><option>Van</option>
+        </select>
+        <input type="number" id="fMaxPrice" placeholder="Max price ($)" min="0" step="1000" aria-label="Maximum price" />
+        <input type="number" id="fMinYear" placeholder="Min year" min="1980" max="2030" aria-label="Minimum year" />
+        <select id="fSort" aria-label="Sort">
+          <option value="new">Newest listed</option>
+          <option value="priceAsc">Price: low to high</option>
+          <option value="priceDesc">Price: high to low</option>
+          <option value="mileage">Lowest mileage</option>
+          <option value="year">Newest year</option>
+        </select>
+        <button type="button" class="btn btn-ghost" id="fReset">Reset</button>
+      </form>
+
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>No cars match your filters. Try widening your search.</p>
+    </section>
+
+    <section id="sell" class="sell">
+      <div class="container sell-inner">
+        <div class="sell-copy">
+          <h2>Sell your car</h2>
+          <p>Fill in the details and your listing goes live in the inventory right away. Add a photo to get more interest.</p>
+          <ul class="checks">
+            <li>No listing fees</li>
+            <li>Buyers contact you directly</li>
+            <li>Remove your listing anytime</li>
+          </ul>
+        </div>
+        <form id="sellForm" class="card form">
+          <div class="row">
+            <label>Make<input name="make" required placeholder="e.g. Toyota" /></label>
+            <label>Model<input name="model" required placeholder="e.g. Camry" /></label>
+          </div>
+          <div class="row">
+            <label>Year<input name="year" type="number" min="1950" max="2030" required /></label>
+            <label>Mileage (mi)<input name="mileage" type="number" min="0" required /></label>
+          </div>
+          <div class="row">
+            <label>Price ($)<input name="price" type="number" min="0" step="100" required /></label>
+            <label>Body type
+              <select name="body" required>
+                <option>Sedan</option><option>SUV</option><option>Truck</option>
+                <option>Coupe</option><option>Hatchback</option><option>Van</option>
+              </select>
+            </label>
+          </div>
+          <div class="row">
+            <label>Transmission
+              <select name="transmission"><option>Automatic</option><option>Manual</option></select>
+            </label>
+            <label>Fuel
+              <select name="fuel"><option>Gasoline</option><option>Hybrid</option><option>Electric</option><option>Diesel</option></select>
+            </label>
+          </div>
+          <div class="row">
+            <label>Color<input name="color" placeholder="e.g. Silver" /></label>
+            <label>Location<input name="location" placeholder="City, State" /></label>
+          </div>
+          <label>Description<textarea name="description" rows="3" placeholder="Condition, features, service history…"></textarea></label>
+          <div class="row">
+            <label>Your name<input name="seller" required /></label>
+            <label>Contact email or phone<input name="contact" required /></label>
+          </div>
+          <label>Photo (optional)<input name="photo" type="file" accept="image/*" /></label>
+          <button class="btn btn-primary btn-block" type="submit">Publish listing</button>
+          <p class="form-note muted">Listings you create are stored in this browser.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="contact" class="container section contact">
+      <div>
+        <h2>Questions?</h2>
+        <p class="muted">Our team can help with financing, trade-ins and test drives.</p>
+        <p><strong>Hours:</strong> Mon–Sat, 9am–7pm</p>
+      </div>
+      <form id="contactForm" class="card form">
+        <label>Name<input name="name" required /></label>
+        <label>Email<input name="email" type="email" required /></label>
+        <label>Message<textarea name="message" rows="4" required></textarea></label>
+        <button class="btn btn-primary" type="submit">Send message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© <span id="year"></span> DriveLot. All rights reserved.</div>
+  </footer>
+
+  <!-- Car detail dialog -->
+  <dialog id="carDialog" class="dialog">
+    <button class="dialog-close" data-close aria-label="Close">×</button>
+    <div id="carDetail"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
