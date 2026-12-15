@@ -204,7 +204,12 @@ $("#carDialog").addEventListener("click", (e) => {
   const fav = e.target.closest("[data-fav]");
   if (fav) { toggleSaved(fav.dataset.fav); fav.textContent = saved.has(fav.dataset.fav) ? "♥ Saved" : "♡ Save"; }
   const rm = e.target.closest("[data-remove]");
-  if (rm && confirm("Remove this listing?")) {
+  if (rm && rm.dataset.armed !== "1") {
+    rm.dataset.armed = "1";
+    rm.textContent = "Click again to remove";
+    return;
+  }
+  if (rm) {
     userCars = userCars.filter((c) => c.id !== rm.dataset.remove);
     save(STORE_KEY, userCars);
     dlg.close();
