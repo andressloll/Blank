@@ -1,5 +1,6 @@
 // ---------- Data ----------
 const SAMPLE_CARS = [
+  { id: "s13", make: "Cadillac", model: "CT5-V Blackwing", year: 2023, price: 89900, mileage: 8400, body: "Sedan", transmission: "Manual", fuel: "Gasoline", color: "Black", location: "", description: "6-speed manual. 6.2L supercharged V8 with 668 hp, Magnetic Ride Control, Brembo brakes and electronic limited-slip differential. One of the last manual super-sedans." },
   { id: "s1", make: "Toyota", model: "Camry SE", year: 2021, price: 23900, mileage: 31200, body: "Sedan", transmission: "Automatic", fuel: "Gasoline", color: "Silver", location: "Austin, TX", description: "One owner, clean history, new tires. Apple CarPlay and adaptive cruise." },
   { id: "s2", make: "Honda", model: "CR-V EX", year: 2020, price: 25500, mileage: 42800, body: "SUV", transmission: "Automatic", fuel: "Gasoline", color: "Blue", location: "Denver, CO", description: "AWD, sunroof, heated seats. Dealer-serviced every 5k miles." },
   { id: "s3", make: "Ford", model: "F-150 XLT", year: 2019, price: 31900, mileage: 58100, body: "Truck", transmission: "Automatic", fuel: "Gasoline", color: "Red", location: "Dallas, TX", description: "4x4, towing package, bed liner. Strong V8, no accidents." },
