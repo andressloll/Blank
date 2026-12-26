@@ -1,6 +1,10 @@
 // ---------- Data ----------
 const SAMPLE_CARS = [
-  { id: "s13", make: "Cadillac", model: "CT5-V Blackwing", year: 2023, price: 89900, mileage: 8400, body: "Sedan", transmission: "Manual", fuel: "Gasoline", color: "Black", location: "", description: "6-speed manual. 6.2L supercharged V8 with 668 hp, Magnetic Ride Control, Brembo brakes and electronic limited-slip differential. One of the last manual super-sedans." },
+  { id: "s13a", make: "Cadillac", model: "CT5-V Blackwing", year: 2026, price: 112900, mileage: 600, body: "Sedan", transmission: "Manual", fuel: "Gasoline", color: "Black", location: "", description: "Latest model year. 6-speed manual. 6.2L supercharged V8 with 668 hp, Magnetic Ride Control, Brembo brakes and electronic limited-slip differential." },
+  { id: "s13b", make: "Cadillac", model: "CT5-V Blackwing", year: 2025, price: 104900, mileage: 3900, body: "Sedan", transmission: "Manual", fuel: "Gasoline", color: "Black", location: "", description: "Refreshed styling with the larger 33-inch touchscreen. 6-speed manual. 6.2L supercharged V8 with 668 hp, Magnetic Ride Control, Brembo brakes and electronic limited-slip differential." },
+  { id: "s13c", make: "Cadillac", model: "CT5-V Blackwing", year: 2024, price: 94900, mileage: 6100, body: "Sedan", transmission: "Manual", fuel: "Gasoline", color: "Black", location: "", description: "6-speed manual. 6.2L supercharged V8 with 668 hp, Magnetic Ride Control, Brembo brakes and electronic limited-slip differential." },
+  { id: "s13", make: "Cadillac", model: "CT5-V Blackwing", year: 2023, price: 89900, mileage: 8400, body: "Sedan", transmission: "Manual", fuel: "Gasoline", color: "Black", location: "", description: "6-speed manual. 6.2L supercharged V8 with 668 hp, Magnetic Ride Control, Brembo brakes and electronic limited-slip differential." },
+  { id: "s13d", make: "Cadillac", model: "CT5-V Blackwing", year: 2022, price: 84900, mileage: 14200, body: "Sedan", transmission: "Manual", fuel: "Gasoline", color: "Dark Emerald Frost", location: "", description: "First model year. 6-speed manual. 6.2L supercharged V8 with 668 hp, Magnetic Ride Control, Brembo brakes and electronic limited-slip differential.", photo: "img/ct5v-blackwing-2022.jpg", credit: { by: "Mr.choppers", url: "https://commons.wikimedia.org/wiki/File:2022_Cadillac_CT5-V_Blackwing_in_Dark_Emerald_Frost,_front_left.jpg", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/" } },
   { id: "s1", make: "Toyota", model: "Camry SE", year: 2021, price: 23900, mileage: 31200, body: "Sedan", transmission: "Automatic", fuel: "Gasoline", color: "Silver", location: "Austin, TX", description: "One owner, clean history, new tires. Apple CarPlay and adaptive cruise." },
   { id: "s2", make: "Honda", model: "CR-V EX", year: 2020, price: 25500, mileage: 42800, body: "SUV", transmission: "Automatic", fuel: "Gasoline", color: "Blue", location: "Denver, CO", description: "AWD, sunroof, heated seats. Dealer-serviced every 5k miles." },
   { id: "s3", make: "Ford", model: "F-150 XLT", year: 2019, price: 31900, mileage: 58100, body: "Truck", transmission: "Automatic", fuel: "Gasoline", color: "Red", location: "Dallas, TX", description: "4x4, towing package, bed liner. Strong V8, no accidents." },
@@ -147,7 +151,7 @@ function openDetail(id) {
   if (!c) return;
   $("#carDetail").innerHTML = `
     <div class="detail">
-      <div class="detail-media">${media(c)}</div>
+      <div class="detail-media">${media(c)}${c.credit ? `<p class="photo-credit">${c.photoNote ? esc(c.photoNote) + " " : ""}Photo: <a href="${esc(c.credit.url)}" target="_blank" rel="noopener">${esc(c.credit.by)}</a>, <a href="${esc(c.credit.licenseUrl)}" target="_blank" rel="noopener">${esc(c.credit.license)}</a>, resized</p>` : ""}</div>
       <div class="detail-info">
         <h3>${esc(c.year)} ${esc(c.make)} ${esc(c.model)}</h3>
         <div class="car-price">${money(c.price)}</div>
